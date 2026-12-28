@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solvens Tax & Advisory Godoy Limitada — Tarjeta Digital</title>
+  <style>
+    :root {
+      --bg: #0b1915;
+      --card: #112620;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --gold: #d4af37;
+      --text: #f3f7f5;
+      --muted: #a7bdb4;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, #17382e, var(--bg) 65%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    .wrap { width: 100%; max-width: 440px; }
+    .card {
+      background: linear-gradient(160deg, #16332a, var(--card));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    h1 { margin: 14px 0 4px; font-size: 22px; line-height: 1.2; }
+    .firm { color: var(--accent); font-weight: 600; font-size: 14px; }
+    .meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
+    .quote {
+      margin: 16px 0;
+      padding: 12px 14px;
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 0 12px 12px 0;
+      font-size: 14px;
+    }
+    .tabs { display: flex; gap: 8px; margin: 16px 0; }
+    .tab {
+      flex: 1;
+      padding: 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .tab.active { background: var(--accent-soft); color: var(--text); border-color: var(--accent); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    ul { margin: 0; padding-left: 18px; color: var(--text); line-height: 1.7; font-size: 14px; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+    button.btn, a.btn {
+      text-align: center;
+      text-decoration: none;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button.primary { background: var(--accent); color: #052017; border: none; grid-column: span 2; }
+    .qr-box { text-align: center; padding: 10px 0; }
+    .qr-box img { background: #fff; padding: 10px; border-radius: 14px; width: 176px; height: 176px; }
+    .small { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" id="card3d">
+      <span class="badge">NFC · QR · Contacto Digital</span>
+      <h1>NELSON ALEJANDRO GODOY DIAZ</h1>
+      <div class="firm">SOLVENS TAX &amp; ADVISORY GODOY LIMITADA</div>
+      <div class="meta">Contador Auditor · Concón / Viña del Mar, Chile · Híbrido</div>
+      <div class="quote">Cumplimiento tributario y control financiero claro para PYMEs.</div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="contacto">Contacto</button>
+        <button class="tab" data-tab="servicios">Servicios</button>
+        <button class="tab" data-tab="qr">QR / NFC</button>
+      </div>
+
+      <div class="panel active" id="panel-contacto">
+        <div class="meta"><strong>WhatsApp / Tel:</strong> +56 9 44354687</div>
+        <div class="meta"><strong>Correo:</strong> solvenstaxgodoy@gmail.com</div>
+        <div class="meta"><strong>Referencia:</strong> Instituto Duoc UC</div>
+        <div class="actions">
+          <button class="btn primary" id="btnVcf">Guardar contacto (.vcf)</button>
+          <a class="btn" href="https://wa.me/56944354687" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn" href="mailto:solvenstaxgodoy@gmail.com">Correo</a>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-servicios">
+        <ul>
+          <li>Contabilidad mensual</li>
+          <li>Declaraciones tributarias (F29 / Renta)</li>
+          <li>Remuneraciones &amp; Previred</li>
+          <li>Presentación de estados Financieros</li>
+        </ul>
+      </div>
+
+      <div class="panel" id="panel-qr">
+        <div class="qr-box">
+          <img id="qrImg" alt="Código QR de la tarjeta" />
+          <div class="small" id="urlLabel"></div>
+          <button class="btn" style="margin-top:10px" id="btnNfcSim">Simular acercamiento NFC</button>
+          <div class="small" id="nfcMsg"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cardUrl = window.location.href.startsWith("http")
+      ? window.location.href
+      : "https://nelsongodoydiaz01.github.io/solvens-tarjeta/";
+    document.getElementById("urlLabel").textContent = cardUrl;
+    document.getElementById("qrImg").src =
+      "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" + encodeURIComponent(cardUrl);
+
+    document.querySelectorAll(".tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById("panel-" + tab.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.getElementById("btnVcf").addEventListener("click", () => {
+      const vcf = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N:Godoy Diaz;Nelson Alejandro;;;",
+        "FN:Nelson Alejandro Godoy Diaz",
+        "ORG:Solvens Tax & Advisory Godoy Limitada",
+        "TITLE:Contador Auditor",
+        "TEL;TYPE=CELL,VOICE:+56944354687",
+        "EMAIL;TYPE=WORK,INTERNET:solvenstaxgodoy@gmail.com",
+        "ADR;TYPE=WORK:;;Concón / Viña del Mar;;;Chile",
+        "URL:" + cardUrl,
+        "END:VCARD"
+      ].join("\r\n");
+      const blob = new Blob([vcf], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Nelson-Godoy-Solvens.vcf";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btnNfcSim").addEventListener("click", () => {
+      document.getElementById("nfcMsg").textContent =
+        "Etiqueta NFC lista: graba " + cardUrl + " en un chip NTAG215.";
+    });
+
+    const card = document.getElementById("card3d");
+    card.addEventListener("mousemove", (e) => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "rotateY(0deg) rotateX(0deg)";
+    });
+  </script>
+</body>
+</html>
